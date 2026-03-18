@@ -155,49 +155,101 @@
 
 
 
-const express = require("express");
-const app = express();
+// const express = require("express");
+// const server = express();
 
+// const PORT = 3000;
+
+// // Home route
+// server.get("/", (req, res) => {
+//     res.send("Welcome to Express server");
+// });
+
+// // About route
+// server.get("/about", (req, res) => {
+//     res.send("About this application");
+// });
+
+// // Contact route
+// server.get("/contact", (req, res) => {
+//     res.send("Contact page");
+// });
+
+// // Products route (JSON)
+// server.get("/products", (req, res) => {
+//     const products = [
+//         { id: 1, name: "Laptop", price: 1200 },
+//         { id: 2, name: "Phone", price: 800 },
+//         { id: 3, name: "Headphones", price: 150 }
+//     ];
+
+//     res.json(products);
+// });
+
+// // User API route
+// server.get("/api/user", (req, res) => {
+//     const user = {
+//         id: 1,
+//         name: "David",
+//         email: "davidossom@gmail.com"
+//     };
+
+//     res.json(user);
+// });
+
+// // Start server
+// server.listen(PORT, () => {
+//     console.log(`Server is running on http://localhost:${PORT}`);
+// });
+
+const express = require("express");
+const server = express();
+// require path
+const path = require("path");
 const PORT = 3000;
 
-// Home route
-app.get("/", (req, res) => {
-    res.send("Welcome to Express server");
-});
+// create request handler
+const homePage = (req, res) => {
+    res.send("<h1>This is my Homepage</h1>")
+}
 
-// About route
-app.get("/about", (req, res) => {
-    res.send("About this application");
-});
+const aboutPage = (req, res) => {
+    res.send("<h1>This is my About Page</h1>")
+}
 
-// Contact route
-app.get("/contact", (req, res) => {
-    res.send("Contact page");
-});
-
-// Products route (JSON)
-app.get("/products", (req, res) => {
+const productsPage = (req, res) => {
     const products = [
-        { id: 1, name: "Laptop", price: 1200 },
-        { id: 2, name: "Phone", price: 800 },
-        { id: 3, name: "Headphones", price: 150 }
+        { name: "Laptop", price: 1200 },
+        { name: "Phone", price: 800 },
+        { name: "Headphones", price: 150 }
     ];
-
     res.json(products);
-});
+}
 
-// User API route
-app.get("/api/user", (req, res) => {
-    const user = {
-        id: 1,
-        name: "David",
-        email: "davidossom@gmail.com"
-    };
 
-    res.json(user);
-});
+// create our middleware
+const homePageMiddleware = (req, res, next) => {
+    // res.send("<h1>This is the middleware response</h1>");
+    console.log("The middleware is working");
+    next(); // Call the next middleware or route handler
+}
 
-// Start server
-app.listen(PORT, () => {
-    console.log(`Server is running on http://localhost:${PORT}`);
+const aboutPageMiddleware = (req, res, next) => {
+    console.log("The about page middleware is working");
+    next();
+}
+
+const productsPageMiddleware = (req, res, next) => {
+    console.log("The products page middleware is working");
+    next();
+}
+
+// define routes
+// server.get("/", homePageMiddleware, homePage);
+server.get("/about", aboutPageMiddleware, aboutPage);
+server.get("/products", productsPage, productsPageMiddleware);
+server.use(express.static(path.join(__dirname, "public")))
+
+server.listen(PORT, () => {
+    console.log('Server is running');
 });

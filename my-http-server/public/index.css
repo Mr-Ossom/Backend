@@ -1,0 +1,21 @@
+h1, h2 {
+    font-size: 2em;
+    color: aqua;
+}
+
+p {
+    font-size: 1.2em;
+    color: blueviolet;
+}
+
+body {
+    background-color: rgb(255, 31, 31);
+    font-family: Arial, sans-serif;
+    margin: 20px;
+}
+
+footer {
+    margin-top: 20px;
+    font-size: 0.9em;
+    background-color: gray;
+}
