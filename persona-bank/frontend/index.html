@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Persona Bank API - Frontend Example</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667EEA 0%, #764BA2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            color: white;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        h2 {
+            color: #667EEA;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #667EEA;
+            padding-bottom: 10px;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #667EEA;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            background: #667EEA;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: background 0.3s;
+            margin-right: 10px;
+        }
+
+        .btn:hover {
+            background: #5568D3;
+        }
+
+        .btn-danger {
+            background: #E74C3C;
+        }
+
+        .btn-danger:hover {
+            background: #C0392B;
+        }
+
+        .btn-warning {
+            background: #F39C12;
+        }
+
+        .btn-warning:hover {
+            background: #E67E22;
+        }
+
+        #result {
+            background: #F8F9FA;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            padding: 15px;
+            margin-top: 15px;
+            min-height: 100px;
+            font-family: 'Courier New', monospace;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .bank-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .bank-item {
+            background: #F8F9FA;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+            transition: transform 0.2s;
+        }
+
+        .bank-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .bank-item strong {
+            color: #667EEA;
+        }
+
+        .bank-item p {
+            margin: 5px 0;
+        }
+
+        .success {
+            background: #D4EDDA;
+            border-color: #C3E6CB;
+            color: #155724;
+        }
+
+        .error {
+            background: #F8D7DA;
+            border-color: #F5C6CB;
+            color: #721C24;
+        }
+
+        .info-box {
+            background: #CCE5FF;
+            border: 2px solid #B8DAFF;
+            border-radius: 5px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+
+        .info-box strong {
+            color: #004085;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🏦 Persona Bank API - Frontend Example</h1>
+
+        <!-- Info Box -->
+        <div class="info-box">
+            <strong>📌 Before You Start:</strong><br>
+            Make sure your API server is running at <code>http://localhost:3000</code><br>
+            Run: <code>npm start</code> in your terminal
+        </div>
+
+        <!-- Get All Banks -->
+        <div class="card">
+            <h2>📋 Get All Banks</h2>
+            <button class="btn" onclick="getAllBanks()">Get All Banks</button>
+            <div id="banksList" class="bank-list"></div>
+        </div>
+
+        <!-- Create Bank -->
+        <div class="card">
+            <h2>✨ Create New Bank</h2>
+            <div class="input-group">
+                <label for="bankName">Bank Name:</label>
+                <input type="text" id="bankName" placeholder="e.g., GCB Bank">
+            </div>
+            <div class="input-group">
+                <label for="bankBranch">Branch:</label>
+                <input type="text" id="bankBranch" placeholder="e.g., Accra">
+            </div>
+            <div class="input-group">
+                <label for="bankLocation">Location:</label>
+                <input type="text" id="bankLocation" placeholder="e.g., Accra Central">
+            </div>
+            <div class="input-group">
+                <label for="bankAddress">Address:</label>
+                <input type="text" id="bankAddress" placeholder="e.g., High Street">
+            </div>
+            <div class="input-group">
+                <label for="bankPhone">Phone:</label>
+                <input type="text" id="bankPhone" placeholder="e.g., 0240000000">
+            </div>
+            <button class="btn" onclick="createBank()">Create Bank</button>
+        </div>
+
+        <!-- Update Bank -->
+        <div class="card">
+            <h2>✏️ Update Bank</h2>
+            <div class="input-group">
+                <label for="updateId">Bank ID:</label>
+                <input type="number" id="updateId" placeholder="Enter bank ID">
+            </div>
+            <div class="input-group">
+                <label for="updatePhone">New Phone Number:</label>
+                <input type="text" id="updatePhone" placeholder="e.g., 0555555555">
+            </div>
+            <button class="btn btn-warning" onclick="updateBank()">Update Bank (PATCH)</button>
+        </div>
+
+        <!-- Delete Bank -->
+        <div class="card">
+            <h2>🗑️ Delete Bank</h2>
+            <div class="input-group">
+                <label for="deleteId">Bank ID:</label>
+                <input type="number" id="deleteId" placeholder="Enter bank ID to delete">
+            </div>
+            <button class="btn btn-danger" onclick="deleteBank()">Delete Bank</button>
+        </div>
+
+        <!-- Result Display -->
+        <div class="card">
+            <h2>📊 API Response</h2>
+            <div id="result">Click any button above to see the API response...</div>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:3000/banks';
+
+        // Display result in the result box
+        function displayResult(data, isError = false) {
+            const resultDiv = document.getElementById('result');
+            resultDiv.textContent = JSON.stringify(data, null, 2);
+            resultDiv.className = isError ? 'error' : 'success';
+        }
+
+        // Get All Banks
+        async function getAllBanks() {
+            try {
+                const response = await fetch(API_URL);
+                const banks = await response.json();
+
+                displayResult(banks);
+                displayBanksList(banks);
+            } catch (error) {
+                displayResult({ error: error.message }, true);
+            }
+        }
+
+        // Display banks in a nice grid
+        function displayBanksList(banks) {
+            const banksList = document.getElementById('banksList');
+
+            if (banks.length === 0) {
+                banksList.innerHTML = '<p>No banks found. Create one!</p>';
+                return;
+            }
+
+            banksList.innerHTML = banks.map(bank => `
+                <div class="bank-item">
+                    <p><strong>ID:</strong> ${bank.id}</p>
+                    <p><strong>Name:</strong> ${bank.name}</p>
+                    <p><strong>Branch:</strong> ${bank.branch}</p>
+                    <p><strong>Location:</strong> ${bank.location}</p>
+                    <p><strong>Address:</strong> ${bank.address}</p>
+                    <p><strong>Phone:</strong> ${bank.phone}</p>
+                </div>
+            `).join('');
+        }
+
+        // Create Bank
+        async function createBank() {
+            const bankData = {
+                name: document.getElementById('bankName').value,
+                branch: document.getElementById('bankBranch').value,
+                location: document.getElementById('bankLocation').value,
+                address: document.getElementById('bankAddress').value,
+                phone: document.getElementById('bankPhone').value
+            };
+
+            // Validation
+            if (!bankData.name || !bankData.branch || !bankData.location || !bankData.address || !bankData.phone) {
+                alert('Please fill all fields!');
+                return;
+            }
+
+            try {
+                const response = await fetch(API_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(bankData)
+                });
+
+                const result = await response.json();
+                displayResult(result);
+
+                // Clear form
+                document.getElementById('bankName').value = '';
+                document.getElementById('bankBranch').value = '';
+                document.getElementById('bankLocation').value = '';
+                document.getElementById('bankAddress').value = '';
+                document.getElementById('bankPhone').value = '';
+
+                // Refresh the list
+                getAllBanks();
+            } catch (error) {
+                displayResult({ error: error.message }, true);
+            }
+        }
+
+        // Update Bank (PATCH)
+        async function updateBank() {
+            const id = document.getElementById('updateId').value;
+            const phone = document.getElementById('updatePhone').value;
+
+            if (!id || !phone) {
+                alert('Please fill both Bank ID and New Phone Number!');
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_URL}/${id}`, {
+                    method: 'PATCH',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ phone })
+                });
+
+                const result = await response.json();
+                displayResult(result);
+
+                // Clear form
+                document.getElementById('updateId').value = '';
+                document.getElementById('updatePhone').value = '';
+
+                // Refresh the list
+                getAllBanks();
+            } catch (error) {
+                displayResult({ error: error.message }, true);
+            }
+        }
+
+        // Delete Bank
+        async function deleteBank() {
+            const id = document.getElementById('deleteId').value;
+
+            if (!id) {
+                alert('Please enter a Bank ID!');
+                return;
+            }
+
+            if (!confirm(`Are you sure you want to delete bank with ID ${id}?`)) {
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_URL}/${id}`, {
+                    method: 'DELETE'
+                });
+
+                const result = await response.json();
+                displayResult(result);
+
+                // Clear form
+                document.getElementById('deleteId').value = '';
+
+                // Refresh the list
+                getAllBanks();
+            } catch (error) {
+                displayResult({ error: error.message }, true);
+            }
+        }
+
+        // Load banks on page load
+        window.onload = getAllBanks;
+    </script>
+</body>
+</html>
